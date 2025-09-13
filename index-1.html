@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Air Pollution Monitoring System</title>
+  <style>
+    /* --- CSS Styling (Skills Used: CSS) --- */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eef2f3;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .info-box {
+      background: #e0f7fa;
+      padding: 15px;
+      border-left: 5px solid #00796b;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+
+    .aqi-display {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .aqi-value {
+      font-size: 48px;
+      font-weight: bold;
+    }
+
+    .aqi-status {
+      font-size: 24px;
+      margin-top: 10px;
+    }
+
+    .refresh-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .skills {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 30px;
+    }
+
+    .skills ul {
+      list-style-type: square;
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Air Pollution Monitoring System</h1>
+
+    <!-- User Info -->
+    <div class="info-box">
+      <p><strong>Name:</strong> Shahid Irfan</p>
+      <p><strong>Email ID:</strong> 24bsit254shahidirfann@skacas.ac.in</p>
+    </div>
+
+    <!-- AQI Display -->
+    <div class="aqi-display">
+      <div class="aqi-value" id="aqiValue">--</div>
+      <div class="aqi-status" id="aqiStatus">Click below to check AQI</div>
+    </div>
+
+    <!-- Button -->
+    <button class="refresh-btn" onclick="generateAQI()">Check AQI</button>
+
+    <!-- Skills Section -->
+    <div class="skills">
+      <h2>Skills Implemented</h2>
+      <ul>
+        <li><strong>HTML:</strong> Structured the layout and user interface.</li>
+        <li><strong>CSS:</strong> Styled the page for clean design and responsive layout.</li>
+        <li><strong>JavaScript:</strong> Generated random AQI values and displayed real-time status with color coding.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- JavaScript Section -->
+  <script>
+    // --- JavaScript Logic (Skills Used: JavaScript) ---
+    function generateAQI() {
+      const aqi = Math.floor(Math.random() * 500); // Simulated AQI between 0-500
+      const aqiValue = document.getElementById('aqiValue');
+      const aqiStatus = document.getElementById('aqiStatus');
+
+      aqiValue.innerText = aqi;
+
+      if (aqi <= 50) {
+        aqiStatus.innerText = 'Good 🟢';
+        aqiValue.style.color = 'green';
+      } else if (aqi <= 100) {
+        aqiStatus.innerText = 'Moderate 🟡';
+        aqiValue.style.color = 'orange';
+      } else if (aqi <= 200) {
+        aqiStatus.innerText = 'Unhealthy for Sensitive Groups 🟠';
+        aqiValue.style.color = 'darkorange';
+      } else if (aqi <= 300) {
+        aqiStatus.innerText = 'Unhealthy 🔴';
+        aqiValue.style.color = 'red';
+      } else if (aqi <= 400) {
+        aqiStatus.innerText = 'Very Unhealthy 🟣';
+        aqiValue.style.color = 'purple';
+      } else {
+        aqiStatus.innerText = 'Hazardous ⚫';
+        aqiValue.style.color = 'maroon';
+      }
+    }
+  </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
